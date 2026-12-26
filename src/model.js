@@ -50,9 +50,11 @@ export async function createImagePet(scene){
     const mouth=assets.mouth,p=mouth.placement,pos=meshes.mouth.geometry.attributes.position;
     for(let i=0;i<pos.count;i++){
       const sx=mouth.points[i][0]+mouth.crop.left,sy=mouth.points[i][1]+mouth.crop.top;
-      const horizontal=(sx-p.sourceCenterX)/250;
-      const x=(p.centerX-320+horizontal*p.width*(.94+.06*mouthOpening))/100;
       const depth=(sy+p.deskew*(sx-p.sourceCenterX)-p.sourceLipY)/p.sourceHeight;
+      const row=Math.max(0,Math.min(p.centerline.length-1,depth*(p.centerline.length-1))),index=Math.floor(row);
+      const rowCenter=THREE.MathUtils.lerp(p.centerline[index],p.centerline[Math.min(index+1,p.centerline.length-1)],row-index);
+      const horizontal=(sx-rowCenter)/250;
+      const x=(p.centerX-320+horizontal*p.width*(.94+.06*mouthOpening))/100;
       // Pin the upper lip; lower lip and tongue descend with the audio envelope.
       const y=(384-p.lipY)/100-.02*Math.max(0,1-(horizontal*2)**2)-depth*p.maxOpenHeight/100*(.04+.96*mouthOpening);
       const [wx,wy]=idleWarp(x,y,t);pos.setXYZ(i,wx,wy,.02);

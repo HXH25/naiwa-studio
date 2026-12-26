@@ -18,7 +18,7 @@
   },
   "mouth": {
     "triangles": 2787,
-    "peak": 0.9999964612214285,
+    "peak": 0.9999938994699653,
     "closedDuringPause": true,
     "reopened": true,
     "closedAfter": true
@@ -33,12 +33,12 @@
     "repeats": 1,
     "lastOutputDuration": 3,
     "sentences": 1,
-    "frames": 438,
-    "mouthOpening": 6.087977630884204e-8,
+    "frames": 418,
+    "mouthOpening": 4.087965535233553e-7,
     "mouthVisible": false,
     "mouthTriangles": 2787
   },
-  "laughElapsedMs": 3009,
+  "laughElapsedMs": 3020,
   "pitch": {
     "frequency": 168,
     "rms": 0.30735323509392465,

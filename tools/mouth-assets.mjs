@@ -53,8 +53,20 @@ export async function prepareMouth({originalPath,idlePath,out}){
   for(let y=0;y<=crop.height;y+=5)for(let x=0;x<=crop.width;x+=5)points.push([x,y]);
   for(const [x,y] of polygon)points.push([x-crop.left,y-crop.top]);
   const indices=triangulate(points,(x,y)=>polygonMask(x+crop.left,y+crop.top,polygon));
+  // The reference is photographed obliquely: its lower lip drifts right even
+  // after leveling the upper lip. Center each contour row before animating it.
+  const sourceCenterX=383,sourceLipY=230,sourceHeight=150,deskew=.1;
+  const levelContour=polygon.map(([x,y])=>[x,y+deskew*(x-sourceCenterX)]);
+  const centerline=Array.from({length:31},(_,i)=>{
+    const y=sourceLipY+i/30*sourceHeight,crossings=[];
+    for(let j=0;j<levelContour.length;j++){
+      const a=levelContour[j],b=levelContour[(j+1)%levelContour.length];
+      if((a[1]<=y&&b[1]>y)||(b[1]<=y&&a[1]>y))crossings.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]));
+    }
+    return crossings.length>=2?(Math.min(...crossings)+Math.max(...crossings))/2:sourceCenterX;
+  });
   const mouth={image:'data:image/png;base64,'+mouthPng.toString('base64'),width:crop.width,height:crop.height,points,indices,
-    crop,placement:{centerX:324,lipY:144,width:76,maxOpenHeight:52,sourceCenterX:383,sourceLipY:230,sourceHeight:150,deskew:.1}};
+    crop,placement:{centerX:321,lipY:143,width:76,maxOpenHeight:50,sourceCenterX,sourceLipY,sourceHeight,deskew,centerline}};
   // Cover only the old closed-mouth line with skin interpolated from adjacent
   // rows of the same idle picture; this prevents two mouths during speech.
   const coverPixels=Buffer.alloc(640*768*4),coverPoints=[];

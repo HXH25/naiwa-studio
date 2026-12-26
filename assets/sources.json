@@ -31,7 +31,7 @@
       1260,
       1050
     ],
-    "processing": "Mouth polygon crop and feathered mask; original lip pixels color-matched to the idle face; Delaunay triangles deskew and animate the mouth with the playback envelope",
+    "processing": "Mouth polygon crop and feathered mask; original lip pixels color-matched to the idle face; contour rows centered to correct the oblique photograph; Delaunay mesh aligned between the eyes and animated with the playback envelope",
     "triangles": 2787
   },
   "mouthCover": {
