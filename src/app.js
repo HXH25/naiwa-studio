@@ -83,23 +83,24 @@ async function main(){
   }
   resize();addEventListener('resize',resize);
   const raycaster=new THREE.Raycaster(),point=new THREE.Vector2();
-  function hit(event){point.set(event.clientX/innerWidth*2-1,1-event.clientY/innerHeight*2);raycaster.setFromCamera(point,camera);return raycaster.intersectObjects(Object.values(pet.meshes).filter(m=>m.visible)).length>0;}
+  function hit(event){point.set(event.clientX/innerWidth*2-1,1-event.clientY/innerHeight*2);raycaster.setFromCamera(point,camera);return raycaster.intersectObjects(pet.bodyMeshes.filter(m=>m.visible)).length>0;}
   canvas.addEventListener('pointermove',event=>canvas.style.cursor=hit(event)?'pointer':'default');
   canvas.addEventListener('pointerup',event=>{if(hit(event))laugh();});
   canvas.addEventListener('keydown',event=>{if(event.key===' '||event.key==='Enter'){event.preventDefault();laugh();}});
   // Browsers may require a native gesture before audio playback; the pet itself
   // provides it, without adding any controls to the page.
   addEventListener('pointerdown',()=>ctx.resume().catch(()=>{}));
-  let previous=performance.now(),level=0;
+  let previous=performance.now(),level=0,previewMouth=null;
   renderer.setAnimationLoop(now=>{
     const dt=Math.min(.05,(now-previous)/1000);previous=now;
     analyser.getFloatTimeDomainData(samples);let rms=0;for(const v of samples)rms+=v*v;
     level+=(Math.min(1,Math.sqrt(rms/samples.length)*4)-level)*.3;
-    pet.update(now/1000,dt,{laughing:state==='laughing',talking:state==='talking',level});renderer.render(scene,camera);
+    pet.update(now/1000,dt,previewMouth===null?{laughing:state==='laughing',talking:state==='talking',level}:{talking:true,level:previewMouth});renderer.render(scene,camera);
   });
-  const stats=()=>({state,micReady,audioState:ctx.state,micError,triangles:pet.triangles,playbacks,repeats,lastOutputDuration,...listener.metrics});
+  const stats=()=>({state,micReady,audioState:ctx.state,micError,triangles:pet.triangles,playbacks,repeats,lastOutputDuration,...listener.metrics,...pet.mouthState()});
   window.naiwa={stats};
   if(new URLSearchParams(location.search).has('test'))window.naiwaTest={stats,stop:()=>{stopPlayback();idleStatus();},
+    previewMouth:value=>{previewMouth=value;},
     ingest:values=>listener.ingest(Float32Array.from(values)),clearCooldown:()=>{cooldown=0;},sampleRate:ctx.sampleRate,
     transform:async values=>{const b=ctx.createBuffer(1,values.length,ctx.sampleRate);b.getChannelData(0).set(values);const out=await transformVoice(b,presets.buffalo);return {samples:Array.from(out.getChannelData(0)),sampleRate:out.sampleRate};}};
 }

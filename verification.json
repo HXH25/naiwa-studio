@@ -6,26 +6,39 @@
     "micReady": true,
     "audioState": "running",
     "micError": "",
-    "triangles": 3805,
+    "triangles": 6908,
     "playbacks": 0,
     "repeats": 0,
     "lastOutputDuration": 0,
     "sentences": 0,
-    "frames": 1
+    "frames": 1,
+    "mouthOpening": 0,
+    "mouthVisible": false,
+    "mouthTriangles": 2787
+  },
+  "mouth": {
+    "triangles": 2787,
+    "peak": 0.9999964612214285,
+    "closedDuringPause": true,
+    "reopened": true,
+    "closedAfter": true
   },
   "laughStats": {
     "state": "laughing",
     "micReady": true,
     "audioState": "running",
     "micError": "",
-    "triangles": 3805,
+    "triangles": 6908,
     "playbacks": 2,
     "repeats": 1,
     "lastOutputDuration": 3,
     "sentences": 1,
-    "frames": 345
+    "frames": 438,
+    "mouthOpening": 6.087977630884204e-8,
+    "mouthVisible": false,
+    "mouthTriangles": 2787
   },
-  "laughElapsedMs": 3015,
+  "laughElapsedMs": 3009,
   "pitch": {
     "frequency": 168,
     "rms": 0.30735323509392465,

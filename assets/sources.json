@@ -21,5 +21,23 @@
     "processing": "Original MP3 preserved; browser playback takes the first 3 seconds with 10 ms fade-in and 120 ms fade-out",
     "duration": 16.21034,
     "playbackDuration": 3
+  },
+  "mouth": {
+    "page": "https://naiwahub.com/zh/memes/gh-nailong-memes-5793d79944ef",
+    "url": "https://naiwahub.com/api/download/gh-nailong-memes-5793d79944ef",
+    "original": "original/naiwa-mouth-original.jpg",
+    "processed": "mouth.png",
+    "sourceResolution": [
+      1260,
+      1050
+    ],
+    "processing": "Mouth polygon crop and feathered mask; original lip pixels color-matched to the idle face; Delaunay triangles deskew and animate the mouth with the playback envelope",
+    "triangles": 2787
+  },
+  "mouthCover": {
+    "source": "idle.png",
+    "processed": "mouth-cover.png",
+    "processing": "Interpolate adjacent skin rows from the idle image to cover the original closed-mouth line during speech",
+    "triangles": 316
   }
 }
