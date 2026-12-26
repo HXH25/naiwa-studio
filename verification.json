@@ -1,0 +1,41 @@
+{
+  "site": "http://127.0.0.1:8877/",
+  "automatic": {
+    "requests": 1,
+    "state": "idle",
+    "micReady": true,
+    "audioState": "running",
+    "micError": "",
+    "triangles": 3805,
+    "playbacks": 0,
+    "repeats": 0,
+    "lastOutputDuration": 0,
+    "sentences": 0,
+    "frames": 1
+  },
+  "laughStats": {
+    "state": "laughing",
+    "micReady": true,
+    "audioState": "running",
+    "micError": "",
+    "triangles": 3805,
+    "playbacks": 2,
+    "repeats": 1,
+    "lastOutputDuration": 3,
+    "sentences": 1,
+    "frames": 345
+  },
+  "laughElapsedMs": 3015,
+  "pitch": {
+    "frequency": 168,
+    "rms": 0.30735323509392465,
+    "duration": 1.2965208333333333
+  },
+  "echoSuppression": {
+    "before": 1,
+    "after": 1
+  },
+  "noVisibleButtons": true,
+  "deniedPermissionLaugh": true,
+  "errors": []
+}

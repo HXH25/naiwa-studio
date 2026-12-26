@@ -1,0 +1,25 @@
+{
+  "retrieved": "2026-12-26",
+  "idle": {
+    "page": "https://naiwahub.com/zh/assets/turnarounds",
+    "url": "https://naiwahub.com/brand/character-asset-files/377d3bd8bc3d5705115de5c64de22a75fd34ceadaa02b0b35888e1c44e77bb9f/front-preview.webp",
+    "original": "original/naiwa-reference.webp",
+    "processed": "idle.png",
+    "processing": "Alpha bounds crop, resize, texture UV mapping and Delaunay triangulation"
+  },
+  "laugh": {
+    "page": "https://naiwahub.com/zh/memes/dot-naiwa-0056",
+    "url": "https://naiwahub.com/media/naiwa/dot-naiwa-0056-poster.webp",
+    "original": "original/naiwa-laugh-up.webp",
+    "processed": "laugh.png",
+    "processing": "Edge-connected light background removal, crop, resize, UV mapping and Delaunay triangulation"
+  },
+  "audio": {
+    "page": "https://memebako.com/meme/nailong/laugh",
+    "url": "https://img.memebako.com/game/nailong/laugh.mp3",
+    "file": "laugh.mp3",
+    "processing": "Original MP3 preserved; browser playback takes the first 3 seconds with 10 ms fade-in and 120 ms fade-out",
+    "duration": 16.21034,
+    "playbackDuration": 3
+  }
+}
