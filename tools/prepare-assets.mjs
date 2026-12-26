@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {prepareMouth} from './mouth-assets.mjs';
+import {prepareEyes} from './eye-assets.mjs';
 const project=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const root=path.join(project,'assets/original');
 const out=path.join(project,'assets');
@@ -42,6 +43,7 @@ for(const [name,file,removeWhite] of [['idle','naiwa-reference.webp',false],['la
   console.log(name,JSON.stringify({crop:[x0,y0,x1,y1],triangles:indices.length/3,imageBytes:png.length}));
 }
 Object.assign(assets,await prepareMouth({originalPath:path.join(root,'naiwa-mouth-original.jpg'),idlePath:path.join(out,'idle.png'),out}));
+Object.assign(assets,await prepareEyes({idlePath:path.join(out,'idle.png'),expressionPath:path.join(root,'naiwa-expression-reference.gif'),out}));
 await fs.copyFile(path.join(root,'naiwa-original-laugh.mp3'),path.join(out,'laugh.mp3'));
 assets.laughAudio='data:audio/mpeg;base64,'+(await fs.readFile(path.join(root,'naiwa-original-laugh.mp3'))).toString('base64');
 await fs.writeFile(path.join(project,'src/assets.js'),'export default '+JSON.stringify(assets)+';\n');

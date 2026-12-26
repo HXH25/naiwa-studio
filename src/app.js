@@ -11,6 +11,7 @@ let state='idle',micReady=false,micError='',source=null,generation=0,cooldown=0,
 let lastOutputDuration=0,playbacks=0,repeats=0,disposed=false;
 const analyser=ctx.createAnalyser();analyser.fftSize=512;analyser.connect(ctx.destination);
 const samples=new Float32Array(analyser.fftSize);
+const spectrum=new Float32Array(analyser.frequencyBinCount);
 const idleStatus=()=>say(micError||(micReady?(ctx.state==='running'?'在听，试着说句话':'轻触奶蛙，即可唤醒浏览器声音'):'正在申请麦克风权限…'));
 function stopPlayback(){generation++;if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=null;}state='idle';listener.reset();cooldown=performance.now()+550;}
 function play(buffer,nextState){
@@ -90,17 +91,26 @@ async function main(){
   // Browsers may require a native gesture before audio playback; the pet itself
   // provides it, without adding any controls to the page.
   addEventListener('pointerdown',()=>ctx.resume().catch(()=>{}));
-  let previous=performance.now(),level=0,previewMouth=null;
+  let previous=performance.now(),level=0,previewMouth=null,previewFace=null,roundness=.25;
   renderer.setAnimationLoop(now=>{
     const dt=Math.min(.05,(now-previous)/1000);previous=now;
     analyser.getFloatTimeDomainData(samples);let rms=0;for(const v of samples)rms+=v*v;
     level+=(Math.min(1,Math.sqrt(rms/samples.length)*4)-level)*.3;
-    pet.update(now/1000,dt,previewMouth===null?{laughing:state==='laughing',talking:state==='talking',level}:{talking:true,level:previewMouth});renderer.render(scene,camera);
+    if(state==='talking'){
+      analyser.getFloatFrequencyData(spectrum);let low=0,high=0;
+      for(let i=1;i<spectrum.length;i++){const hz=i*ctx.sampleRate/analyser.fftSize,power=10**(spectrum[i]/10);if(hz>=150&&hz<850)low+=power;else if(hz>=850&&hz<3500)high+=power;}
+      // Coarse acoustic shape control, not phoneme recognition: low resonances
+      // favor a rounded opening; brighter speech broadens the mouth.
+      const target=Math.max(0,Math.min(1,(low/(low+high+1e-9)-.35)/.65));roundness+=(target-roundness)*.25;
+    }
+    const visual=previewFace??(previewMouth===null?{laughing:state==='laughing',talking:state==='talking',level,roundness}:{talking:true,level:previewMouth,roundness:.25});
+    pet.update(now/1000,dt,visual);renderer.render(scene,camera);
   });
   const stats=()=>({state,micReady,audioState:ctx.state,micError,triangles:pet.triangles,playbacks,repeats,lastOutputDuration,...listener.metrics,...pet.mouthState()});
   window.naiwa={stats};
   if(new URLSearchParams(location.search).has('test'))window.naiwaTest={stats,stop:()=>{stopPlayback();idleStatus();},
     previewMouth:value=>{previewMouth=value;},
+    previewFace:value=>{previewFace=value;},
     ingest:values=>listener.ingest(Float32Array.from(values)),clearCooldown:()=>{cooldown=0;},sampleRate:ctx.sampleRate,
     transform:async values=>{const b=ctx.createBuffer(1,values.length,ctx.sampleRate);b.getChannelData(0).set(values);const out=await transformVoice(b,presets.buffalo);return {samples:Array.from(out.getChannelData(0)),sampleRate:out.sampleRate};}};
 }

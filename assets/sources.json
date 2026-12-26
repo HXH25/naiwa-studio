@@ -39,5 +39,37 @@
     "processed": "mouth-cover.png",
     "processing": "Interpolate adjacent skin rows from the idle image to cover the original closed-mouth line during speech",
     "triangles": 316
+  },
+  "eyes": {
+    "original": "idle.png",
+    "processed": [
+      "eye-left.png",
+      "eye-right.png",
+      "eye-cover-left.png",
+      "eye-cover-right.png"
+    ],
+    "processing": "Original eye pixels isolated and triangulated; harmonic skin interpolation conceals the original eyes during blinks"
+  },
+  "eyelids": {
+    "page": "https://naiwahub.com/zh/memes/dot-naiwa-0831",
+    "url": "https://naiwahub.com/api/download/dot-naiwa-0831",
+    "original": "original/naiwa-expression-reference.gif",
+    "frame": 40,
+    "crop": {
+      "left": 232,
+      "top": 43,
+      "width": 30,
+      "height": 22
+    },
+    "processed": [
+      "eyelid-left.png",
+      "eyelid-right.png"
+    ],
+    "processing": "Extract the connected dark right-eyelid curve; mirror for the other eye; animate both with the shared face mesh transform"
+  },
+  "motionReference": {
+    "speaking": "https://naiwahub.com/zh/memes/douyin-7710034446045989803-01",
+    "expression": "https://naiwahub.com/zh/memes/dot-naiwa-0831",
+    "inspection": "Silent GIFs reviewed frame by frame; rounded/wide mouth transitions, blinks near phrase boundaries, gentle head motion and smiling cheeks inform the animation; no motion-capture model is run"
   }
 }
